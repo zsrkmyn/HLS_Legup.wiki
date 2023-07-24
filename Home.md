@@ -12,7 +12,8 @@ Failed on dragonegg, and later builds haven't been tested yet.
 8. cd legup-4.0/llvm && ./autoconf/AutoRegen.sh;
 9. cd legup-4.0/llvm-2.9_mips && ./autoconf/AutoRegen.sh
 10. Append --enable-targets=mips to llvm-2.9_mips configure line in legup-4.0/Makefile;
-11. cd legup-4.0 && PYTHON=/usr/bin/python2.7 make
+11. Add `#define USE_INTERP_ERRORLINE` and `#define USE_INTERP_RESULT` before including tcl.h in llvm/lib/Target/Verilog/LegupTcl.h;
+12. cd legup-4.0 && PYTHON=/usr/bin/python2.7 make
 
 For dragonegg, it requires gcc-4.8.
 

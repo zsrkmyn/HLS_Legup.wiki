@@ -1,19 +1,20 @@
 How to build on debian bullseye:
 
-Failed on dragonegg, and later builds haven't tested yet.
+Failed on dragonegg, and later builds haven't been tested yet.
 
 1. clone a llvm/ repo;
 2. checkout to f60022375490;
-3. copy all *.inc and *.def from llvm/repo to legup-4.0/llvm; and also copy llvm/utils/llvm-build/llvmbuild/main.py.
+3. copy all *.inc and *.def from llvm/repo to legup-4.0/llvm; and also copy llvm/utils/llvm-build/llvmbuild/main.py, and also a missing LLVMBuild.txt.
 4. checkout llvm to 9f4f5d94cd9a；
 5. copy all *.inc and *.def from llvm/repo to legup-4.0/llvm-2.9_mips;
 6. install `libmariadb-dev-compat libtool-bin libmariadb-dev liblpsolve55-dev libisl-dev libgmp-dev autoconf tcl8.6-dev`;
 7. apply the patch.diff;
 8. cd legup-4.0/llvm && ./autoconf/AutoRegen.sh;
 9. cd legup-4.0/llvm-2.9_mips && ./autoconf/AutoRegen.sh
-10. cd legup-4.0 && PYTHON=/usr/bin/python2.7 make
+10. Append --enable-targets=mips to llvm-2.9_mips configure line in legup-4.0/Makefile;
+11. cd legup-4.0 && PYTHON=/usr/bin/python2.7 make
 
-For dragonegg, it requires gcc-4.7 or 4.8.
+For dragonegg, it requires gcc-4.8.
 
 patch.diff
 

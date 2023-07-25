@@ -1,6 +1,6 @@
 How to build on debian bullseye:
 
-Failed after dragonegg. it seems I need to build a clang-3.5.
+Failed when building tiger/*. Not sure if I need them.
 
 It seems I don't need to build gcc-4.8.5 and can comment out building dragonegg if I don't use gcc as the frontend, right?
 
@@ -30,8 +30,9 @@ Build LegUp
 12. copy `dragonegg-3.3.src/src/x86/ABIHack.inc` and `include/dragonegg/gt-cache-4.6.inc`;
 13. remove `TARGET_CPU_DEFAULT_max` in ABIHack.inc:1666; it seems the ABIHack.inc doesn't match the source used in legup, but it doesn't matter IMO;
 14. set `DRAGONEGG_GCC_VERSION = /path/gcc-4.8.5/bin/gcc` in Makefile;
-15. `cd legup-4.0 && PYTHON=/usr/bin/python2.7 make`
-
+15. download clang-3.5 from `https://releases.llvm.org/3.5.0/clang+llvm-3.5.0-x86_64-linux-gnu-ubuntu-14.04.tar.xz`;
+16. uncompress the tarball above; `cd bin/ && ln -s clang clang-3.5`; prepend path to clang to PATH;
+17. `cd legup-4.0 && PYTHON=/usr/bin/python2.7 make`
 
 patch.diff
 

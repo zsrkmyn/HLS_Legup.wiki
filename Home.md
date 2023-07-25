@@ -22,16 +22,15 @@ Build LegUp
 4. checkout llvm to 9f4f5d94cd9a；
 5. copy all *.inc and *.def from llvm/repo to legup-4.0/llvm-2.9_mips;
 6. install `libmariadb-dev-compat libtool-bin libmariadb-dev liblpsolve55-dev libisl-dev libgmp-dev autoconf tcl8.6-dev`;
-7. apply the patch.diff;
+7. apply the patch.diff below;
 8. cd legup-4.0/llvm && ./autoconf/AutoRegen.sh;
-9. cd legup-4.0/llvm-2.9_mips && ./autoconf/AutoRegen.sh
+9. cd legup-4.0/llvm-2.9_mips && ./autoconf/AutoRegen.sh;
 10. Append --enable-targets=mips to llvm-2.9_mips configure line in legup-4.0/Makefile;
-11. Add `#define USE_INTERP_ERRORLINE` and `#define USE_INTERP_RESULT` before including tcl.h in llvm/lib/Target/Verilog/LegupTcl.h;
-12. dowload dragonegg source code `wget http://llvm.org/releases/3.3/dragonegg-3.3.src.tar.gz`;
-13. copy `dragonegg-3.3.src/src/x86/ABIHack.inc` and `include/dragonegg/gt-cache-4.6.inc`;
-14. remove `TARGET_CPU_DEFAULT_max` in ABIHack.inc:1666; it seems the ABIHack.inc doesn't match the source used in legup, but it doesn't matter IMO;
-15. set `DRAGONEGG_GCC_VERSION = /path/gcc-4.8.5/bin/gcc` in Makefile;
-16. cd legup-4.0 && PYTHON=/usr/bin/python2.7 make
+11. dowload dragonegg source code `wget http://llvm.org/releases/3.3/dragonegg-3.3.src.tar.gz`;
+12. copy `dragonegg-3.3.src/src/x86/ABIHack.inc` and `include/dragonegg/gt-cache-4.6.inc`;
+13. remove `TARGET_CPU_DEFAULT_max` in ABIHack.inc:1666; it seems the ABIHack.inc doesn't match the source used in legup, but it doesn't matter IMO;
+14. set `DRAGONEGG_GCC_VERSION = /path/gcc-4.8.5/bin/gcc` in Makefile;
+15. `cd legup-4.0 && PYTHON=/usr/bin/python2.7 make`
 
 
 patch.diff
